@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy 18th Birthday, Ahana</title>
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bodoni-400.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/bodoni-700.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/bodoni-400i.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/bodoni-700i.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-500.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-500i.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Mrs Saint Delafield';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/delafield.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Bengali';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/bengali-700.woff2) format('woff2')}
+
+:root{
+  --ink:#0a0908;--paper:#f2ede3;--paper2:#e7dfd0;--cream:#ece5d8;--ember:#ff7a1a;--gold:#d9ac63;--wine:#7b1f2a;
+  --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --disp:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --cond:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --script:'Mrs Saint Delafield','Snell Roundhand','Brush Script MT',cursive;
+  --bn:'Noto Serif Bengali','Hind Siliguri','Kohinoor Bangla',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#000;color:var(--cream);font-family:var(--serif);font-size:18px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+
+/* ============ INTRO: 17 -> burns -> 18 ============ */
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+#intro{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px 96px;background:radial-gradient(120% 70% at 50% 46%,#150d09 0%,#000 72%);overflow:hidden}
+#bloom{position:absolute;left:50%;top:46%;width:140vmin;height:140vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,120,30,.55),rgba(255,90,10,.18) 46%,transparent 72%);opacity:0;pointer-events:none}
+.eyebrow{position:relative;font:500 .7rem/1.4 var(--sans);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#a89c8a;min-height:2.6rem;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;opacity:0}
+.eyebrow.on{opacity:1}
+.eyebrow.big{font:italic 400 2.3rem/1.1 var(--disp);letter-spacing:.01em;text-indent:0;text-transform:none;color:var(--cream)}
+#numBtn{position:relative;background:none;border:0;padding:0;margin:6px 0 4px;cursor:pointer;display:block;opacity:0;transition:opacity 1.6s ease;outline:none;max-width:100%}
+#numBtn.show{opacity:1}
+#numBtn:disabled{cursor:default}
+#numBtn canvas{display:block;margin:0 auto;max-width:100%}
+#numBtn:focus-visible canvas{outline:1px dashed rgba(255,190,120,.6);outline-offset:6px}
+#numBtn.ready canvas{animation:breathe 3.2s ease-in-out infinite}
+#numBtn.ready::after{content:'';position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;border:1px solid rgba(255,165,90,.55);border-radius:50%;transform:translate(-50%,-50%) scale(.5);animation:ripple 2.8s ease-out infinite;pointer-events:none}
+#numBtn.lit canvas{filter:drop-shadow(0 0 22px rgba(255,170,70,.42))}
+#numBtn.nudge canvas{animation:nudge .5s ease}
+@keyframes breathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 8px rgba(255,120,30,.22))}50%{transform:scale(1.022);filter:drop-shadow(0 0 22px rgba(255,140,40,.6))}}
+@keyframes ripple{0%{opacity:.8;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.hint{font:500 .72rem/1.5 var(--sans);letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#c3ae92;min-height:1.2rem;transition:opacity .7s ease;opacity:0;margin-top:10px}
+.hint.on{opacity:.9}
+.hint.pulse{animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+.count{font:500 1.05rem/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.16em;color:#e0d3bd;margin-top:14px;min-height:1.3rem;opacity:0;transition:opacity .8s ease}
+.count.on{opacity:1}
+#nameBlock{min-height:7.4rem;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:10px}
+#nameBlock .nm{font:500 clamp(1.25rem,6.2vw,2.5rem)/1 var(--disp);letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+#nameBlock .nm span{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(7px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+#nameBlock.go .nm span{opacity:1;transform:none;filter:none}
+#nameBlock .sub{font:500 .66rem/1.4 var(--sans);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:#a89c8a;opacity:0;transition:opacity 1.2s ease .9s}
+#nameBlock.go .sub{opacity:1}
+.cue{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 .62rem/1 var(--sans);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#a89c8a;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.cue.on{opacity:1}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(#a89c8a,transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ============ SHARED MAGAZINE PIECES ============ */
+.page{position:relative;padding:70px 22px 84px;overflow:hidden}
+.page .wrap{max-width:560px;margin:0 auto;position:relative}
+.page .wrap>*+*{margin-top:26px}
+.dark{color:#ddd4c5;background-color:#0a0908;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper{color:#1d1813;background:var(--paper)}
+.run{display:flex;justify-content:space-between;font:500 .58rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.55;padding-bottom:14px;border-bottom:1px solid currentColor;margin-bottom:6px!important}
+.run+*{margin-top:34px!important}
+.ph{position:relative;display:block;width:100%;overflow:hidden;background:#1a1613;cursor:zoom-in;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 35%)}
+.w40{width:40%}.w46{width:46%}.w56{width:56%}.w62{width:62%}.w70{width:70%}.w78{width:78%}.w86{width:86%}
+.r{margin-left:auto}.c{margin-left:auto;margin-right:auto}
+.cap{font:500 .6rem/1.55 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.62;margin-top:10px!important}
+.cap.r{text-align:right}
+.caps{font:500 .8rem/1.75 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.body p{font-size:1.16rem;line-height:1.7;margin:0 0 1em;font-weight:500}
+.body p:last-child{margin-bottom:0}
+.dark .body p{color:#d8cfc0}
+.paper .body p{color:#2a241d}
+.h-cond{font:400 clamp(3.7rem,20vw,5.6rem)/.9 var(--cond);letter-spacing:.012em}
+.h-cond i{font:italic 400 .78em/1 var(--disp);text-transform:lowercase;letter-spacing:0}
+.h-it{font:italic 700 clamp(2.5rem,12.4vw,3.7rem)/1.02 var(--disp);letter-spacing:-.01em}
+.folio{font:500 .58rem/1 var(--sans);letter-spacing:.34em;text-indent:.34em;text-align:center;opacity:.4;margin-top:48px!important}
+.rv{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(24px)}
+.js .rv.in{opacity:1;transform:none}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note{font:italic 500 1rem/1.6 var(--serif);opacity:.7}
+
+/* ============ NEW SITE ============ */
+.tag{font:500 .58rem/1.5 var(--sans);letter-spacing:.34em;text-transform:uppercase;opacity:.6}
+.big{font:400 clamp(1.7rem,7.2vw,2.5rem)/1.28 var(--disp)}
+.big.it,.big em{font-style:italic;color:var(--gold)}
+.said{font:italic 500 clamp(1.35rem,5.6vw,1.8rem)/1.4 var(--serif)}
+.qt{font:italic 400 clamp(1.55rem,6.4vw,2.2rem)/1.32 var(--disp)}
+#pro{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+#pro .wrap>*+*{margin-top:34px}
+
+/* spiral of photographs */
+#helix{position:relative;height:400vh;background:#000}
+#helix .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#17120e,#000 75%)}
+#helix .tag.top{position:absolute;top:26px;left:0;right:0;text-align:center;z-index:3}
+#helix .scene{--cw:clamp(104px,min(42vw,24svh),200px);--R:calc(var(--cw)*1.8);--dy:calc(var(--cw)*.22);position:absolute;left:0;right:0;top:0;bottom:0;perspective:1100px}
+#helix .ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateY(var(--rot,0deg))}
+.hc{position:absolute;left:0;top:0;width:var(--cw);margin:calc(var(--cw)*-.667) 0 0 calc(var(--cw)*-.5);transform:rotateY(calc(var(--i)*36deg)) translateZ(var(--R)) translateY(calc((var(--i) - 4.5)*var(--dy)));-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+#helix .hcap{position:absolute;left:0;right:0;bottom:calc(9svh + 10px);height:4.2rem;z-index:3;text-align:center}
+#helix .hcap span{position:absolute;left:0;right:0;padding:0 30px;font:italic 400 clamp(1.15rem,5vw,1.5rem)/1.3 var(--disp);opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+#helix .hcap span.on{opacity:1;transform:none}
+#helix .shint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:500 .56rem/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;opacity:.5;transition:opacity .5s;z-index:3}
+#helix.flat{height:auto;padding:70px 0}
+#helix.flat .stage{position:static;height:auto;overflow:visible;background:none}
+#helix.flat .tag.top{position:static;margin-bottom:22px}
+#helix.flat .scene{position:static;perspective:none;display:flex;gap:10px;overflow-x:auto;padding:0 22px 8px;scroll-snap-type:x mandatory}
+#helix.flat .ring{position:static;display:contents}
+#helix.flat .hc{position:static;margin:0;flex:none;width:58vw;max-width:240px;transform:none;scroll-snap-align:center}
+#helix.flat .hcap{position:static;height:auto;margin-top:26px}
+#helix.flat .hcap span{position:static;display:block;opacity:1;transform:none;margin-bottom:8px}
+#helix.flat .shint{display:none}
+
+/* pinboard */
+#pins{background-color:#e6dcc9}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:30px 16px;align-items:start}
+.board>*{margin-top:0!important}
+.pol{position:relative;background:#faf7f0;padding:8px 8px 2px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 22px rgba(60,40,20,.22);rotate:var(--r,0deg)}
+.pol .pc{font:italic 600 1.08rem/1.35 var(--serif);color:#2a241d;text-align:center;padding:12px 6px 14px;min-height:2.6rem}
+.pol .pc.sc{font:400 2.4rem/1 var(--script);letter-spacing:.01em}
+.pin{position:absolute;z-index:3;top:-11px;left:50%;width:26px;height:24px;margin-left:-13px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 22C4 15 1 10 1 6.5 1 3.4 3.4 1 6.5 1 9.3 1 11.7 2.6 13 5 14.300 2.6 16.700 1 19.500 1 22.600 1 25 3.400 25 6.500 25 10 22 15 13 22Z' fill='%23c1272d'/%3E%3Cpath d='M6 5c1-1.500 3-1.800 4-.8' stroke='%23fff' stroke-opacity='.55' stroke-width='1.600' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.wide{grid-column:1/-1;width:86%}
+.wide.r{justify-self:end}.wide.l{justify-self:start}
+.dn{margin-top:28px!important}
+.board .said{grid-column:1/-1;text-align:center;padding:18px 8px}
+.paper .said{color:#3a3228}
+
+/* sketchbook */
+#sketch .mandwrap{position:absolute;inset:0;opacity:.13;mix-blend-mode:screen;pointer-events:none}
+#sketch .mandwrap .bgimg{object-position:50% 50%}
+#sketch .h-it{font-size:clamp(2rem,9.4vw,3rem)}
+#sketch .h-it em{color:var(--gold)}
+.tp{position:relative;padding:0;rotate:var(--r,0deg);box-shadow:0 12px 26px rgba(0,0,0,.55);background:#ddd}
+.tp::before{content:'';position:absolute;z-index:3;top:-11px;left:50%;width:76px;height:22px;margin-left:-38px;background:rgba(226,208,160,.62);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.torn{grid-column:1/-1;background:#efe8d8;color:#241e17;font:italic 600 1.2rem/1.45 var(--serif);padding:18px 20px 24px;rotate:var(--r,0deg);width:90%;justify-self:center;clip-path:polygon(0 0,100% 0,100% 92%,95% 97%,89% 92%,82% 98%,74% 93%,66% 98%,58% 92%,50% 97%,42% 92%,34% 98%,26% 93%,18% 98%,10% 92%,4% 97%,0 93%)}
+#sketch .board.dk{gap:34px 16px}
+
+/* film strip */
+#era .qt{color:#2a241d}
+.film{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 22px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film .ph{flex:none;width:min(62vw,270px);scroll-snap-align:center;box-shadow:0 8px 20px rgba(60,40,20,.25)}
+#era .note{margin-top:30px;font-size:1.3rem;text-align:center;opacity:.8}
+#era{padding-bottom:70px}
+
+/* hemlata */
+#hem{position:relative;min-height:90vh;min-height:90svh;background:#000;overflow:hidden;display:flex;align-items:flex-end}
+#hem .bgimg{filter:brightness(.55) contrast(1.05);object-position:50% 30%}
+#hem::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,.8))}
+#hem .t{position:relative;z-index:2;padding:0 26px 56px;width:100%;max-width:600px;margin:0 auto}
+#hem .bn{font:700 clamp(3.6rem,22vw,6.4rem)/1.15 var(--bn);color:#fff}
+#hem p{font:500 .7rem/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:14px;max-width:22rem;opacity:.85}
+
+/* light */
+#light{position:relative;min-height:100vh;min-height:100svh;background:#000;overflow:hidden;display:flex;align-items:flex-end}
+#light .bgimg{object-position:50% 30%}
+#light::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85))}
+#light .t{position:relative;z-index:2;padding:0 26px 60px;width:100%;max-width:600px;margin:0 auto;color:#fff}
+#light .t>*+*{margin-top:18px}
+
+/* note */
+#note .wrap>*+*{margin-top:30px}
+#note .body span{font:italic 500 1.2rem/1.6 var(--serif);opacity:.75}
+.sg{display:flex;align-items:center;gap:14px}
+.sg img{width:130px;height:auto;mix-blend-mode:screen}
+.sg span{font:500 .6rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;opacity:.6}
+@media (min-width:760px){.board{gap:40px 22px}.film .ph{width:270px}}
+
+
+/* ============ BACK COVER ============ */
+#back{position:relative;min-height:100vh;min-height:100svh;background:#000;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#back .bgimg{object-position:50% 40%;filter:brightness(.9)}
+#back::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.9) 100%)}
+#back .t{position:relative;z-index:2;padding:0 26px 22px;max-width:600px;margin:0 auto;width:100%;color:#fff}
+#back h2{font:italic 400 clamp(2.8rem,14.5vw,4.4rem)/1 var(--disp)}
+#back h2 small{display:block;font:500 .64rem/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;font-style:normal;margin-top:20px;opacity:.8}
+#back .mk{display:flex;align-items:center;justify-content:space-between;margin-top:46px;padding-top:14px;border-top:1px solid rgba(255,255,255,.4)}
+footer{position:relative;z-index:2;font:500 .72rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d8cfc0}
+.beat{display:inline-block;animation:beat 1.25s ease-in-out infinite;letter-spacing:0;margin-left:.3em}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1)}45%{transform:scale(1.2)}60%{transform:scale(1)}}
+#topBtn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;font:500 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:10px 14px;cursor:pointer;border-radius:999px}
+
+/* ============ LIGHTBOX + MUSIC ============ */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:84vh;object-fit:contain}
+#lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;line-height:1;padding:16px}
+#lb .x{top:6px;right:6px;font-size:2rem}
+#lb .p,#lb .n{top:50%;transform:translateY(-50%);font-size:2.2rem;opacity:.7}
+#lb .p{left:2px}#lb .n{right:2px}
+#lb .k{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:500 .6rem/1 var(--sans);letter-spacing:.3em;opacity:.55;color:#fff}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,9,8,.7);color:#fff;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+@media (min-width:760px){
+  body{font-size:19px}
+  .page{padding:96px 32px 110px}
+  .grid9{gap:6px}
+  #sheet{padding:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .beat,.cue i,#numBtn.ready canvas,#numBtn.ready::after,.hint.pulse{animation:none}
+}
+@media (max-height:560px){
+  #intro{padding-top:14px;padding-bottom:70px}
+  #nameBlock{min-height:5.4rem}
+}
+
+.h-cond,.h-it,#art h2,#being h2,#allure h2{text-wrap:balance}
+@media (max-width:380px){.barcode{display:none}.mast{letter-spacing:.04em}}
+
+#eyes .h-cond{font-size:clamp(2.9rem,14.2vw,4.8rem)}
+#back .mk{gap:12px;flex-wrap:wrap}
+#back footer{white-space:nowrap;letter-spacing:.24em}
+#topBtn{white-space:nowrap;letter-spacing:.22em}
+
+</style>
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header id="intro">
+  <div id="bloom" aria-hidden="true"></div>
+  <p id="eyebrow" class="eyebrow" aria-live="polite"></p>
+  <button id="numBtn" type="button" aria-label="Seventeen. Opens at midnight."><canvas id="num" width="10" height="10"></canvas></button>
+  <p id="hint" class="hint"></p>
+  <p id="count" class="count" aria-hidden="true"></p>
+  <div id="nameBlock"><div class="nm" aria-label="Ahana Sarkar"></div><div class="sub">19 · 12 · 2026</div></div>
+  <div id="cue" class="cue"><span>open the edition</span><i></i></div>
+</header>
+<main id="site" hidden>
+
+<section id="pro" class="page dark" aria-label="Prologue">
+  <div class="wrap">
+    <p class="tag rv">The 18th Edition &middot; in fragments</p>
+    <p class="big rv">Some people have a way of making a room feel a little brighter simply by being in it.</p>
+    <p class="big it rv">Ahana is one of those people.</p>
+  </div>
+</section>
+
+<section id="helix" aria-label="Black and white portraits of Ahana">
+  <div class="stage">
+    <p class="tag top">01 &middot; in black &amp; white</p>
+    <div class="scene"><div class="ring"><figure class="ph hc" data-i="0" style="--i:0;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/bw-1.jpg" width="972" height="548" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="1" style="--i:1;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/g-bw-smile.jpg" width="360" height="640" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="2" style="--i:2;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/bw-2.jpg" width="640" height="480" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="3" style="--i:3;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/bw-5.jpg" width="450" height="800" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="4" style="--i:4;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/bw-3.jpg" width="640" height="480" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="5" style="--i:5;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/g-bw-pose.jpg" width="406" height="900" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="6" style="--i:6;aspect-ratio:3/4;--pos:50% 40%;"><img src="photos/bw-4.jpg" width="1100" height="619" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="7" style="--i:7;aspect-ratio:3/4;--pos:60% 40%;"><img src="photos/bw-7.jpg" width="972" height="548" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="8" style="--i:8;aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/bw-6.jpg" width="360" height="640" alt="Ahana in black and white" loading="lazy" decoding="async"></figure><figure class="ph hc" data-i="9" style="--i:9;aspect-ratio:3/4;--pos:50% 40%;"><img src="photos/bw-8.jpg" width="960" height="540" alt="Ahana in black and white" loading="lazy" decoding="async"></figure></div></div>
+    <div class="hcap">
+      <span class="on">Black and white takes away the distractions.</span>
+      <span>Just expressions, gestures, light.</span>
+      <span>And the little details that might otherwise go unnoticed.</span>
+    </div>
+    <p class="shint" aria-hidden="true">keep scrolling</p>
+  </div>
+</section>
+
+<section id="pins" class="page paper" aria-label="Pinned photos">
+  <div class="wrap">
+    <p class="tag rv">02 &middot; a short leap into her personality</p>
+    <h2 class="h-cond rv">Calm.<br>Lawful.<br><i>chaotic.</i></h2>
+    <div class="board">
+      <div class="pol rv " style="--r:-3deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:4/5;--pos:55% 40%;"><img src="photos/c-saree.jpg" width="800" height="450" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc sc">calm.</p></div>
+      <div class="pol rv dn" style="--r:2.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:4/5;--pos:50% 35%;"><img src="photos/c-blue.jpg" width="555" height="832" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc sc">lawful.</p></div>
+      <div class="pol rv wide r" style="--r:1.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:4/3;--pos:60% 40%;"><img src="photos/c-holi.jpg" width="800" height="450" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc sc">chaotic.</p></div>
+      <div class="pol rv " style="--r:-2.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:3/4;--pos:50% 30%;"><img src="photos/cutie.jpg" width="360" height="640" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc">Such a cutiepie, ain’t she</p></div>
+      <div class="pol rv dn" style="--r:3deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:1/1;--pos:50% 40%;"><img src="photos/child.jpg" width="576" height="432" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc">We all grow up but some things never change.</p></div>
+      <div class="pol rv wide l" style="--r:-1.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:16/10;--pos:50% 40%;"><img src="photos/cutiebomb.jpg" width="540" height="297" alt="Ahana" loading="lazy" decoding="async"></figure><p class="pc">you already know it’s gonna be a cutiebomb</p></div>
+      <p class="said rv">“Some of the most beautiful moments are the ones we never plan.”</p>
+      <div class="pol rv wide r" style="--r:2deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:3/2;--pos:50% 50%;"><img src="photos/durga.jpg" width="832" height="555" alt="Ahana and Mayank before the goddess at a festival" loading="lazy" decoding="async"></figure><p class="pc">the lights of a festival</p></div>
+      <div class="pol rv wide l" style="--r:-2deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:3/2;--pos:50% 50%;"><img src="photos/moments-sunset.jpg" width="1229" height="590" alt="Ahana and Mayank watching the sunset" loading="lazy" decoding="async"></figure><p class="pc">the sky turning gold at the end of an ordinary day</p></div>
+      <div class="pol rv wide r" style="--r:1.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:3/2;--pos:50% 40%;"><img src="photos/us-orange.jpg" width="1200" height="800" alt="Ahana and Mayank" loading="lazy" decoding="async"></figure><p class="pc">the conversations that went nowhere</p></div>
+      <div class="pol rv wide l" style="--r:-1.5deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:3/2;--pos:45% 40%;"><img src="photos/us-hug.jpg" width="832" height="555" alt="Ahana and Mayank" loading="lazy" decoding="async"></figure><p class="pc">the laughter that came out of nowhere</p></div>
+      <div class="pol rv wide r" style="--r:2deg"><i class="pin" aria-hidden="true"></i><figure class="ph" style="aspect-ratio:4/3;--pos:50% 40%;"><img src="photos/us-selfie.jpg" width="922" height="692" alt="Ahana and Mayank" loading="lazy" decoding="async"></figure><p class="pc">and the quiet moments when neither of you needed to say anything at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="eyes" class="page dark" aria-label="The eyes">
+  <div class="wrap">
+    <p class="tag rv">03 &middot; the eyes</p>
+    <h2 class="h-cond rv">They never <i>lie.</i></h2>
+    <figure class="ph  rv" style="aspect-ratio:4/3;--pos:60% 40%;"><img src="photos/eye-1.jpg" width="1200" height="800" alt="Ahana’s eyes" loading="lazy" decoding="async"></figure>
+    <figure class="ph w78 r rv" style="aspect-ratio:16/10;--pos:45% 40%;"><img src="photos/eye-2.jpg" width="960" height="540" alt="Ahana in black and white, resting on her arm" loading="lazy" decoding="async"></figure>
+    <p class="said rv">And honestly, I don’t think I’d ever get tired of looking.</p>
+  </div>
+</section>
+
+<section id="hem" aria-label="Hemlata">
+  <img class="bgimg" src="photos/hemlata.jpg" width="1500" height="1125" alt="Ahana, in black and white" loading="lazy" decoding="async">
+  <div class="t">
+    <div class="bn rv" lang="bn">হেমলতা</div>
+    <p class="rv">Is another name given to her by the editor because it just sounds right.</p>
+  </div>
+</section>
+
+<section id="sketch" class="page dark" aria-label="Her art">
+  <div class="mandwrap" aria-hidden="true"><img class="bgimg" src="photos/mandala.jpg" width="450" height="800" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <p class="tag rv">04 &middot; by her hands</p>
+    <h2 class="h-it rv">Not everything beautiful is meant to be understood <em>by everyone.</em></h2>
+    <div class="board dk">
+      <div class="tp rv " style="--r:-2deg"><figure class="ph" style="aspect-ratio:4/5;--pos:50% 40%;"><img src="photos/painting-madhubani.jpg" width="450" height="800" alt="Made by Ahana" loading="lazy" decoding="async"></figure></div>
+      <div class="tp rv dn" style="--r:2.5deg"><figure class="ph" style="aspect-ratio:4/5;--pos:50% 60%;"><img src="photos/painting-yellow.jpg" width="432" height="768" alt="Made by Ahana" loading="lazy" decoding="async"></figure></div>
+      <p class="torn rv" style="--r:-1.5deg">Her work doesn’t always seek approval; sometimes, it simply exists to make you look twice.</p>
+      <div class="tp rv " style="--r:2deg"><figure class="ph" style="aspect-ratio:4/5;--pos:45% 50%;"><img src="photos/painting-colour.jpg" width="519" height="800" alt="Made by Ahana" loading="lazy" decoding="async"></figure></div>
+      <div class="tp rv dn" style="--r:-2.5deg"><figure class="ph" style="aspect-ratio:4/5;--pos:50% 35%;"><img src="photos/sketch.jpg" width="506" height="900" alt="Made by Ahana" loading="lazy" decoding="async"></figure></div>
+      <div class="tp rv wide r" style="--r:1.5deg"><figure class="ph" style="aspect-ratio:4/3;--pos:50% 45%;"><img src="photos/art-bowl.jpg" width="980" height="735" alt="Ahana painting a plate" loading="lazy" decoding="async"></figure></div>
+      <div class="tp rv " style="--r:-2deg"><figure class="ph" style="aspect-ratio:1/1;--pos:55% 40%;"><img src="photos/art-draw.jpg" width="461" height="461" alt="Ahana drawing" loading="lazy" decoding="async"></figure></div>
+      <div class="tp rv dn" style="--r:2.5deg"><figure class="ph" style="aspect-ratio:3/4;--pos:50% 40%;"><img src="photos/art-books.jpg" width="674" height="900" alt="Ahana among her books" loading="lazy" decoding="async"></figure></div>
+      <p class="torn" style="--r:1.2deg">A reminder that beauty isn’t always something we discover; sometimes, it is something we bring into existence ourselves.</p>
+    </div>
+  </div>
+</section>
+
+<section id="era" class="page paper" aria-label="Another era">
+  <div class="wrap">
+    <p class="tag rv">05 &middot; another era</p>
+    <p class="qt rv">She may carry the intrigue of an antiheroine, the confidence of a woman who answers to no one, and the charm of a Byomkesh-era supervillain.</p>
+  </div>
+  <div class="film rv" tabindex="0" aria-label="More photos of Ahana, swipe sideways"><figure class="ph" style="aspect-ratio:3/4;--pos:40% 45%;"><img src="photos/g-saree.jpg" width="800" height="600" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:50% 30%;"><img src="photos/g-redhand.jpg" width="432" height="768" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:55% 40%;"><img src="photos/g-books.jpg" width="960" height="540" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:45% 40%;"><img src="photos/g-curtain.jpg" width="960" height="540" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:50% 30%;"><img src="photos/g-holi.jpg" width="406" height="900" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:50% 40%;"><img src="photos/g-sunset.jpg" width="677" height="900" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:62% 35%;"><img src="photos/smile-blue.jpg" width="1080" height="608" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:50% 35%;"><img src="photos/story-field.jpg" width="619" height="1100" alt="Ahana" loading="lazy" decoding="async"></figure><figure class="ph" style="aspect-ratio:3/4;--pos:55% 40%;"><img src="photos/c-kaash.jpg" width="1100" height="829" alt="Ahana" loading="lazy" decoding="async"></figure></div>
+  <div class="wrap">
+    <p class="note rv">She doesn’t follow an aesthetic. She becomes one.</p>
+  </div>
+</section>
+
+<section id="light" aria-label="Light">
+  <img class="bgimg" src="photos/fin.jpg" width="666" height="1000" alt="Ahana laughing, with Mayank" loading="lazy" decoding="async">
+  <div class="t">
+    <p class="tag rv">06 &middot; light</p>
+    <p class="big rv">Beneath all the mystery, boldness, and beautiful chaos, there is so much <em>light.</em></p>
+  </div>
+</section>
+
+<section id="note" class="page dark" aria-label="A note">
+  <div class="wrap">
+    <p class="body rv"><span>Some stories end on the last page. The feeling she leaves behind does not.</span></p>
+    <p class="big rv">Because sometimes, a person deserves to be celebrated simply for being exactly who they are.</p>
+    <p class="big it rv">And this one is for her.</p>
+    <div class="sg rv"><img src="photos/sig.png" width="596" height="268" alt="Mayank" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="back" aria-label="Happy birthday">
+  <img class="bgimg" src="photos/closing.jpg" width="1600" height="1067" alt="Ahana, close up" loading="lazy" decoding="async">
+  <div class="t">
+    <h2 class="rv">Happy 18th Birthday,<br>Ahana.<small>19 · 12 · 2026</small></h2>
+    <div class="mk">
+      <footer>made with love <span class="beat" aria-hidden="true">💓</span></footer>
+      <button id="topBtn" type="button">Back to the start</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img alt="">
+  <button class="x" type="button" aria-label="Close">&#x2715;</button>
+  <button class="p" type="button" aria-label="Previous">&#x2039;</button>
+  <button class="n" type="button" aria-label="Next">&#x203a;</button>
+  <div class="k"></div>
+</div>
+<button id="music" type="button" aria-label="Music on or off" hidden>&#x266a;</button>
+<audio id="bgm" loop preload="none"></audio>
+<noscript><p style="padding:40px 24px;color:#ddd;text-align:center;font:16px/1.6 sans-serif">This little surprise needs JavaScript switched on.</p></noscript>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   THE ONE LINE TO KNOW:  the exact moment the surprise opens (IST).
+   19 December 2026, 00:00 in India = +05:30.  Change only if the plan changes.
+   ===================================================================== */
+var UNLOCK_AT = new Date('2026-12-19T00:00:00+05:30').getTime();
+/* ===================================================================== */
+
+var q = new URLSearchParams(location.search);
+var unlockAt = UNLOCK_AT;
+if (q.get('test')) unlockAt = Date.now() + 8000;          // ?test=1  -> opens 8 seconds after load
+if (q.get('preview') || q.get('skip')) unlockAt = 0;      // ?preview=1 -> tap works now, ?skip=1 -> jump to the magazine
+var SKIP = !!q.get('skip');
+var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function $(s){ return document.querySelector(s); }
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }
+function easeIO(k){ return k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2; }
+function easeOut(k){ return 1 - Math.pow(1 - k, 3); }
+function run(dur, fn){
+  return new Promise(function(res){
+    var t0 = null;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var k = clamp((t - t0) / dur, 0, 1);
+      fn(k);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------------------------------------------------------------- embers */
+var ec = $('#embers'), ex = ec.getContext('2d');
+var EW = 0, EH = 0, EDPR = 1;
+function sizeEmbers(){
+  EDPR = Math.min(window.devicePixelRatio || 1, 2);
+  EW = window.innerWidth; EH = window.innerHeight;
+  ec.width = Math.round(EW * EDPR); ec.height = Math.round(EH * EDPR);
+  ex.setTransform(EDPR, 0, 0, EDPR, 0, 0);
+}
+function sprite(rgb){
+  var c = document.createElement('canvas'); c.width = c.height = 48;
+  var x = c.getContext('2d'), g = x.createRadialGradient(24,24,0,24,24,24);
+  g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(.35, 'rgba(' + rgb + ',.55)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  x.fillStyle = g; x.fillRect(0,0,48,48); return c;
+}
+var SPR = [sprite('255,228,165'), sprite('255,145,55'), sprite('226,64,22')];
+var parts = [];
+var introVisible = true, embersRunning = false;
+function spawn(x, y, o){
+  if (parts.length > 360) return;
+  o = o || {};
+  parts.push({
+    x: x, y: y,
+    vx: (Math.random() - .5) * (o.sx || 1.2),
+    vy: -(.5 + Math.random() * (o.sy || 1.8)),
+    life: 0, max: (o.min || 60) + Math.random() * (o.life || 90),
+    r: .8 + Math.random() * (o.r || 1.9), ph: Math.random() * 6.28
+  });
+  if (!embersRunning) { embersRunning = true; requestAnimationFrame(emberLoop); }
+}
+var state = 'init';
+function emberLoop(){
+  if (document.hidden) { requestAnimationFrame(emberLoop); return; }
+  ex.clearRect(0, 0, EW, EH);
+  if (introVisible && !REDUCED && state !== 'init' && parts.length < 30 && Math.random() < .09) {
+    spawn(Math.random() * EW, EH + 8, { sx: .6, sy: 1.1, min: 160, life: 140, r: 1.2 });
+  }
+  if (state === 'ready' && !REDUCED && Math.random() < .35) {
+    var r = nc.getBoundingClientRect();
+    spawn(r.left + r.width * (.2 + Math.random() * .6), r.top + r.height * (.55 + Math.random() * .3), { sx: .8, sy: 1.2, life: 70, r: 1.3 });
+  }
+  ex.globalCompositeOperation = 'lighter';
+  for (var i = parts.length - 1; i >= 0; i--) {
+    var p = parts[i]; p.life++;
+    if (p.life > p.max) { parts.splice(i, 1); continue; }
+    p.x += p.vx + Math.sin((p.life + p.ph * 10) * .06) * .32; p.y += p.vy; p.vy *= .996;
+    var t = p.life / p.max, a = (1 - t) * (t < .1 ? t / .1 : 1), s = p.r * 7;
+    ex.globalAlpha = a * .95;
+    ex.drawImage(SPR[t < .28 ? 0 : t < .64 ? 1 : 2], p.x - s / 2, p.y - s / 2, s, s);
+  }
+  ex.globalAlpha = 1; ex.globalCompositeOperation = 'source-over';
+  if (parts.length || (introVisible && !REDUCED)) requestAnimationFrame(emberLoop);
+  else { embersRunning = false; ex.clearRect(0, 0, EW, EH); }
+}
+
+/* ---------------------------------------------------------------- the number engine */
+var numBtn = $('#numBtn'), nc = $('#num'), nctx = nc.getContext('2d');
+var FONT = '"Bodoni Moda","Didot","Bodoni 72",Georgia,serif';
+var DPR = 1, FS = 200, ASC = 0, DESC = 0, BASEY = 0, CW = 0;
+var imgData = null, buf32 = null, P17 = null, P18 = null, cur = null;
+var W = .2, PRE = .07;          // width of the glowing edge, and of the "heating up" zone before it
+
+var HEAT = new Uint32Array(256), PRELUT = new Uint32Array(64);
+function lerp(a,b,t){ return a + (b - a) * t; }
+function pack(r,g,b,a){ return (((a & 255) << 24) | ((b & 255) << 16) | ((g & 255) << 8) | (r & 255)) >>> 0; }
+(function(){
+  var i, t, u, r, g, b;
+  for (i = 0; i < 256; i++) {
+    t = i / 255;
+    if (t < .2) { u = t / .2; r = 255; g = lerp(242,176,u); b = lerp(196,70,u); }
+    else if (t < .55) { u = (t - .2) / .35; r = 255; g = lerp(176,84,u); b = lerp(70,26,u); }
+    else { u = (t - .55) / .45; r = lerp(255,110,u); g = lerp(84,24,u); b = lerp(26,12,u); }
+    HEAT[i] = pack(r|0, g|0, b|0, Math.pow(1 - t, .75) * 255);
+  }
+  for (i = 0; i < 64; i++) {
+    t = i / 63; PRELUT[i] = pack(lerp(243,255,t)|0, lerp(236,140,t)|0, lerp(224,48,t)|0, 255);
+  }
+})();
+
+function makeNoise(w, h){
+  var out = new Float32Array(w * h), amp = 1, tot = 0, seed = 1337;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  var cells = [56, 28, 14, 7];
+  for (var c = 0; c < cells.length; c++) {
+    var cell = cells[c] * DPR, gw = Math.ceil(w / cell) + 2, gh = Math.ceil(h / cell) + 2, g = new Float32Array(gw * gh), i;
+    for (i = 0; i < g.length; i++) g[i] = rnd();
+    for (var y = 0; y < h; y++) {
+      var gy = y / cell, y0 = gy | 0, fy = gy - y0; fy = fy * fy * (3 - 2 * fy);
+      for (var x = 0; x < w; x++) {
+        var gx = x / cell, x0 = gx | 0, fx = gx - x0; fx = fx * fx * (3 - 2 * fx);
+        var a = g[y0 * gw + x0], b = g[y0 * gw + x0 + 1], c2 = g[(y0 + 1) * gw + x0], d = g[(y0 + 1) * gw + x0 + 1];
+        out[y * w + x] += ((a + (b - a) * fx) * (1 - fy) + (c2 + (d - c2) * fx) * fy) * amp;
+      }
+    }
+    tot += amp; amp *= .55;
+  }
+  for (var j = 0; j < out.length; j++) out[j] /= tot;
+  return out;
+}
+
+function prepare(text, top, bot, noise){
+  var w = nc.width, h = nc.height;
+  var oc = document.createElement('canvas'); oc.width = w; oc.height = h;
+  var o = oc.getContext('2d', { willReadFrequently: true });
+  o.fillStyle = '#fff'; o.font = '700 ' + (FS * DPR) + 'px ' + FONT; o.textAlign = 'center'; o.textBaseline = 'alphabetic';
+  o.fillText(text, w / 2, BASEY);
+  var d = o.getImageData(0, 0, w, h).data, n = 0, i;
+  for (i = 3; i < d.length; i += 4) if (d[i] > 6) n++;
+  var P = { n: n, ix: new Uint32Array(n), a: new Uint8Array(n), bb: new Float32Array(n), bf: new Float32Array(n), base: new Uint32Array(n) };
+  var k = 0, minB = 9, maxB = -9, minF = 9, maxF = -9, cx = w / 2, cy = h / 2, gTop = BASEY - ASC, gH = ASC + DESC;
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var p = y * w + x, al = d[p * 4 + 3];
+      if (al > 6) {
+        P.ix[k] = p; P.a[k] = al;
+        var nz = noise[p];
+        var b = .6 * nz + .4 * (1 - y / h);                       // flames climb up from the bottom
+        var dx = (x - cx) / w, dy = (y - cy) / h;
+        var f = .55 * nz + .45 * Math.min(1, Math.sqrt(dx * dx + dy * dy) * 1.8);   // forged from the centre outwards
+        P.bb[k] = b; P.bf[k] = f;
+        if (b < minB) minB = b; if (b > maxB) maxB = b; if (f < minF) minF = f; if (f > maxF) maxF = f;
+        var t = clamp((y - gTop) / gH, 0, 1);
+        P.base[k] = pack(lerp(top[0], bot[0], t) | 0, lerp(top[1], bot[1], t) | 0, lerp(top[2], bot[2], t) | 0, al);
+        k++;
+      }
+    }
+  }
+  for (k = 0; k < n; k++) {
+    P.bb[k] = (P.bb[k] - minB) / (maxB - minB);
+    P.bf[k] = (P.bf[k] - minF) / (maxF - minF);
+  }
+  return P;
+}
+
+function layout(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var maxTextW = Math.min(window.innerWidth * .72, 400);
+  var m = document.createElement('canvas').getContext('2d');
+  m.font = '700 200px ' + FONT;
+  var wMax = Math.max(m.measureText('17').width, m.measureText('18').width);
+  FS = Math.floor(200 * maxTextW / wMax);
+  FS = Math.min(FS, Math.floor(window.innerHeight * .36));
+  var px = FS * DPR; m.font = '700 ' + px + 'px ' + FONT;
+  var a1 = m.measureText('17'), a2 = m.measureText('18');
+  ASC = Math.max(a1.actualBoundingBoxAscent || 0, a2.actualBoundingBoxAscent || 0);
+  DESC = Math.max(a1.actualBoundingBoxDescent || 0, a2.actualBoundingBoxDescent || 0);
+  if (!ASC) { ASC = px * .72; DESC = px * .02; }
+  var TW = Math.max(a1.width, a2.width), pad = Math.round(px * .22);
+  var w = Math.ceil(TW + pad * 2), h = Math.ceil(ASC + DESC + pad * 2);
+  nc.width = w; nc.height = h; nc.style.width = (w / DPR) + 'px'; nc.style.height = (h / DPR) + 'px';
+  CW = w; BASEY = pad + ASC;
+  imgData = nctx.createImageData(w, h); buf32 = new Uint32Array(imgData.data.buffer);
+  var noise = makeNoise(w, h);
+  P17 = prepare('17', [252,246,236], [210,199,182], noise);
+  P18 = prepare('18', [253,238,204], [212,158,82], noise);
+}
+
+function drawBase(P){
+  buf32.fill(0);
+  for (var k = 0; k < P.n; k++) buf32[P.ix[k]] = P.base[k];
+  nctx.putImageData(imgData, 0, 0);
+}
+function renderBurn(P, f){
+  buf32.fill(0);
+  var ix = P.ix, a = P.a, bb = P.bb, base = P.base, n = P.n;
+  for (var k = 0; k < n; k++) {
+    var d = f - bb[k];
+    if (d < 0) {
+      var pre = -d;
+      buf32[ix[k]] = pre < PRE ? (((a[k] << 24) | (PRELUT[((1 - pre / PRE) * 63) | 0] & 0xffffff)) >>> 0) : base[k];
+    } else if (d < W) {
+      var c = HEAT[(d / W * 255) | 0], al = ((c >>> 24) * a[k]) >> 8;
+      buf32[ix[k]] = ((al << 24) | (c & 0xffffff)) >>> 0;
+    }
+  }
+  nctx.putImageData(imgData, 0, 0);
+}
+function renderForge(P, f){
+  buf32.fill(0);
+  var ix = P.ix, a = P.a, bf = P.bf, base = P.base, n = P.n;
+  for (var k = 0; k < n; k++) {
+    var d = f - bf[k];
+    if (d < 0) continue;
+    if (d >= W) { buf32[ix[k]] = base[k]; continue; }
+    var t = d / W, m = t * t, bc = base[k];
+    var br = bc & 255, bg = (bc >>> 8) & 255, bl = (bc >>> 16) & 255;
+    var hg = 238 - 60 * t, hb = 200 - 130 * t;
+    var r = (255 + (br - 255) * m) | 0, g = (hg + (bg - hg) * m) | 0, b = (hb + (bl - hb) * m) | 0;
+    var al = (a[k] * Math.min(1, .15 + t * 5)) | 0;
+    buf32[ix[k]] = ((al << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  }
+  nctx.putImageData(imgData, 0, 0);
+}
+function edgeSpawn(P, arr, f){
+  var r = nc.getBoundingClientRect(), tries = 40, made = 0, w = nc.width, sc = r.width / (w / DPR);
+  while (tries-- && made < 5) {
+    var k = (Math.random() * P.n) | 0, d = f - arr[k];
+    if (d > 0 && d < W * .55) {
+      var px = P.ix[k];
+      spawn(r.left + ((px % w) / DPR) * sc, r.top + (((px / w) | 0) / DPR) * sc, { sx: 1.4, sy: 2.1, life: 80, r: 2 });
+      made++;
+    }
+  }
+}
+function burst(){
+  var r = nc.getBoundingClientRect();
+  for (var i = 0; i < 150; i++) {
+    var a = Math.random() * 6.283, s = 1 + Math.random() * 3.2;
+    spawn(r.left + r.width / 2 + (Math.random() - .5) * r.width * .5, r.top + r.height / 2 + (Math.random() - .5) * r.height * .3, { sx: 6, sy: 3.4, life: 110, r: 2.2 });
+    var p = parts[parts.length - 1]; if (p) { p.vx = Math.cos(a) * s * .8; p.vy = Math.sin(a) * s * .8 - 1.2; }
+  }
+}
+
+/* ---------------------------------------------------------------- page state */
+var intro = $('#intro'), bloom = $('#bloom'), eb = $('#eyebrow'), hint = $('#hint'), count = $('#count');
+var nameBlock = $('#nameBlock'), site = $('#site'), cue = $('#cue');
+var bgm = $('#bgm'), mbtn = $('#music'), musicOn = false;
+
+function setEyebrow(t, big){
+  eb.classList.remove('on');
+  setTimeout(function(){ eb.textContent = t; eb.classList.toggle('big', !!big); eb.classList.add('on'); }, 600);
+}
+function fmt(ms){
+  var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  function p(n){ return n < 10 ? '0' + n : '' + n; }
+  return (d > 0 ? d + 'd ' : '') + p(h) + ' : ' + p(m) + ' : ' + p(x);
+}
+function showLocked(){
+  state = 'locked';
+  eb.textContent = 'a little something, for you'; eb.classList.add('on');
+  hint.textContent = 'opens at midnight · 19.12.2026'; hint.classList.add('on');
+  count.classList.add('on'); tickCount();
+}
+function becomeReady(){
+  if (state === 'ready' || state === 'burning' || state === 'forging' || state === 'done') return;
+  state = 'ready';
+  count.classList.remove('on');
+  hint.classList.remove('on');
+  setTimeout(function(){
+    hint.textContent = 'tap the number'; hint.classList.add('on', 'pulse');
+  }, 350);
+  eb.textContent = 'it’s midnight'; eb.classList.add('on');
+  numBtn.classList.add('ready');
+  numBtn.setAttribute('aria-label', 'Tap to begin');
+  try { if (navigator.vibrate) navigator.vibrate([50, 40, 50]); } catch (e) {}
+  if (!embersRunning) { embersRunning = true; requestAnimationFrame(emberLoop); }
+}
+var tickTimer = null;
+function tickCount(){
+  var left = unlockAt - Date.now();
+  if (left <= 0) { clearInterval(tickTimer); if (state === 'locked') becomeReady(); return; }
+  count.textContent = fmt(left);
+}
+
+function tryMusic(){
+  try {
+    if (!bgm.getAttribute('src')) bgm.setAttribute('src', 'music.mp3');
+    var pr = bgm.play();
+    if (pr && pr.then) pr.then(function(){ musicOn = true; mbtn.hidden = false; mbtn.textContent = '♪'; }).catch(function(){});
+  } catch (e) {}
+}
+mbtn.addEventListener('click', function(){
+  if (musicOn) { bgm.pause(); musicOn = false; mbtn.textContent = '✕'; }
+  else { var pr = bgm.play(); if (pr && pr.then) pr.then(function(){ musicOn = true; mbtn.textContent = '♪'; }).catch(function(){}); }
+});
+
+function revealName(){
+  var el = nameBlock.querySelector('.nm'), word = 'Ahana Sarkar';
+  el.innerHTML = '';
+  for (var i = 0; i < word.length; i++) {
+    var s = document.createElement('span'); s.textContent = word.charAt(i) === ' ' ? '\u00a0' : word.charAt(i); s.style.transitionDelay = (i * 95) + 'ms'; el.appendChild(s);
+  }
+  void nameBlock.offsetWidth;
+  nameBlock.classList.add('go');
+}
+function openSite(){
+  site.hidden = false;
+  cue.classList.add('on');
+}
+
+async function begin(){
+  if (state !== 'ready') return;
+  state = 'burning';
+  numBtn.classList.remove('ready'); numBtn.disabled = true;
+  hint.classList.remove('on', 'pulse'); eb.classList.remove('on');
+  tryMusic();
+  var dur = REDUCED ? 700 : 3800, f0 = -PRE, f1 = 1 + W;
+  await run(dur, function(k){
+    var f = f0 + easeIO(k) * (f1 - f0);
+    renderBurn(P17, f);
+    bloom.style.opacity = (Math.sin(Math.PI * k) * .62).toFixed(3);
+    if (!REDUCED) edgeSpawn(P17, P17.bb, f);
+  });
+  nctx.clearRect(0, 0, nc.width, nc.height);
+  await sleep(REDUCED ? 200 : 650);
+  state = 'forging';
+  await run(REDUCED ? 700 : 3000, function(k){
+    var f = easeOut(k) * (1 + W);
+    renderForge(P18, f);
+    bloom.style.opacity = (Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5).toFixed(3);
+    if (!REDUCED) edgeSpawn(P18, P18.bf, f);
+  });
+  drawBase(P18); cur = P18; bloom.style.opacity = 0;
+  if (!REDUCED) burst();
+  state = 'done'; numBtn.classList.add('lit'); numBtn.setAttribute('aria-label', 'Eighteen');
+  setEyebrow('Happy Birthday', true);
+  await sleep(1100);
+  revealName();
+  await sleep(REDUCED ? 300 : 2200);
+  openSite();
+}
+
+numBtn.addEventListener('click', function(){
+  if (state === 'ready') { begin(); return; }
+  if (state === 'locked') {
+    numBtn.classList.remove('nudge'); void numBtn.offsetWidth; numBtn.classList.add('nudge');
+    hint.textContent = 'shh… not before midnight';
+    clearTimeout(numBtn._t);
+    numBtn._t = setTimeout(function(){ hint.textContent = 'opens at midnight · 19.12.2026'; }, 2400);
+  }
+});
+
+/* ---------------------------------------------------------------- scroll reveals, lightbox, back-cover spark */
+function setupReveals(){
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+  els.forEach(function(e){ io.observe(e); });
+}
+function setupIntroWatch(){
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){
+    introVisible = es[0].isIntersecting;
+    if (introVisible && !embersRunning && !REDUCED) { embersRunning = true; requestAnimationFrame(emberLoop); }
+  }, { threshold: 0 }).observe(intro);
+  var sparked = false, bk = $('#back');
+  new IntersectionObserver(function(es){
+    if (es[0].isIntersecting && !sparked && !REDUCED) {
+      sparked = true;
+      for (var i = 0; i < 70; i++) setTimeout(function(){ spawn(Math.random() * EW, EH + 6, { sx: 1.6, sy: 2.6, life: 130, r: 2 }); }, i * 40);
+    }
+  }, { threshold: .5 }).observe(bk);
+}
+function setupLightbox(){
+  var lb = $('#lb'), li = lb.querySelector('img'), lk = lb.querySelector('.k');
+  var imgs = [].slice.call(document.querySelectorAll('.ph img')), idx = 0, sx = 0;
+  function show(i){
+    idx = (i + imgs.length) % imgs.length;
+    li.src = imgs[idx].currentSrc || imgs[idx].src; li.alt = imgs[idx].alt || '';
+    lk.textContent = (idx + 1) + ' / ' + imgs.length;
+  }
+  function open(i){ show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; li.removeAttribute('src'); }
+  imgs.forEach(function(im, i){ im.closest('.ph').addEventListener('click', function(){ open(i); }); });
+  lb.querySelector('.x').addEventListener('click', close);
+  lb.querySelector('.p').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+  lb.querySelector('.n').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target === li) close(); });
+  lb.addEventListener('touchstart', function(e){ sx = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(idx + 1); else if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+}
+
+function setupHelix(){
+  var sec = $('#helix'); if (!sec) return;
+  var stage = sec.querySelector('.stage'), cards = [].slice.call(sec.querySelectorAll('.hc')),
+      caps = [].slice.call(sec.querySelectorAll('.hcap span')), hint = sec.querySelector('.shint'), tick = false;
+  if (REDUCED) { sec.classList.add('flat'); return; }
+  function update(){
+    tick = false;
+    var total = sec.offsetHeight - stage.offsetHeight, top = sec.getBoundingClientRect().top;
+    var p = total > 0 ? Math.min(1, Math.max(0, -top / total)) : 0, rot = -p * 540;
+    sec.style.setProperty('--rot', rot.toFixed(2) + 'deg');
+    for (var i = 0; i < cards.length; i++) {
+      var c = Math.cos((i * 36 + rot) * Math.PI / 180);
+      cards[i].style.opacity = Math.max(0, Math.min(1, (c + .2) / .8)).toFixed(2);
+    }
+    var k = p < .34 ? 0 : (p < .67 ? 1 : 2);
+    caps.forEach(function(e, n){ e.classList.toggle('on', n === k); });
+    hint.style.opacity = p < .03 ? .5 : 0;
+  }
+  function req(){ if (!tick) { tick = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  update();
+}
+$('#topBtn').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); });
+
+/* ---------------------------------------------------------------- boot */
+async function boot(){
+  document.documentElement.classList.add('js');
+  sizeEmbers(); setupReveals(); setupLightbox(); setupIntroWatch(); setupHelix();
+  try {
+    await Promise.race([
+      Promise.all([document.fonts.load('700 100px "Bodoni Moda"'), document.fonts.load('italic 400 20px "Bodoni Moda"'), document.fonts.load('500 20px "Bodoni Moda"')]),
+      sleep(2500)
+    ]);
+  } catch (e) {}
+  layout();
+  if (SKIP) {
+    drawBase(P18); cur = P18; state = 'done'; numBtn.disabled = true; numBtn.classList.add('show', 'lit');
+    eb.textContent = 'Happy Birthday'; eb.classList.add('on', 'big'); revealName(); openSite();
+    return;
+  }
+  drawBase(P17); cur = P17;
+  numBtn.classList.add('show');
+  if (unlockAt - Date.now() <= 0) {
+    state = 'locked'; becomeReady();
+  } else {
+    showLocked(); tickTimer = setInterval(tickCount, 250);
+  }
+  if (!embersRunning && !REDUCED) { embersRunning = true; requestAnimationFrame(emberLoop); }
+}
+var lastW = window.innerWidth, rz = null;
+window.addEventListener('resize', function(){
+  clearTimeout(rz);
+  rz = setTimeout(function(){
+    if (window.innerWidth === lastW) { sizeEmbers(); return; }   // mobile URL bar showing/hiding: nothing to redo
+    lastW = window.innerWidth; sizeEmbers();
+    if (state === 'locked' || state === 'ready' || state === 'done') { layout(); drawBase(state === 'done' ? P18 : P17); }
+  }, 220);
+});
+boot();
+})();
+
+</script>
+</body>
+</html>
